@@ -9,15 +9,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
- 
+    <!-- LOADER (unchanged) -->
     <div class="loading" id="loader">
         <main class="game-loader">
             <svg viewBox="-50 -50 100 100" width="100" height="100">
@@ -54,7 +51,6 @@
                     </g>
                 </g>
             </svg>
-
             <div class="loader-text">
                 <p>Loading...</p>
                 <p>Do not turn off the power.</p>
@@ -63,34 +59,36 @@
     </div>
 
     <div class="portfolio-wrapper" id="portfolio">
-        
+
         <header class="navbar">
             <nav>
                 <ul class="nav-links">
                     <li><a href="#about" class="active">About</a></li>
                     <li><a href="#projects">Projects</a></li>
+                    <!-- MULTIMEDIA NAV: uncomment this line (and the section below) to enable -->
+                    <!-- <li><a href="#multimedia">Multimedia</a></li> -->
                     <li><a href="#contacts">Contacts</a></li>
                 </ul>
             </nav>
         </header>
 
+        <!-- ABOUT -->
         <main id="about" class="hero-section scroll-section">
             <div class="profile-card">
-                <img src="/Assets/lars_2.jpg" alt="Lars Ulrich J. Pons">
+                <img src="./Assets/lars_2.jpg" alt="Lars Ulrich J. Pons">
             </div>
-            
+
             <div class="hero-text">
                 <p class="greeting">Hello, I'm</p>
                 <h1 class="name">Lars Ulrich J. Pons</h1>
                 <p class="bio">
-                    A hardworking and passionate Computer Science student with a 
-                    strong foundation in front-end development and multimedia design. 
-                    Looking for a creative and collaborative environment where I can 
-                    apply my skills, contribute to engaging projects, and continue to 
+                    A hardworking and passionate Computer Science student with a
+                    strong foundation in front-end development and multimedia design.
+                    Looking for a creative and collaborative environment where I can
+                    apply my skills, contribute to engaging projects, and continue to
                     grow professionally.
                 </p>
 
-                <!-- CORE SKILLS SECTION -->
                 <div class="core-skills">
                     <h3>Core Skills</h3>
                     <div class="skills-grid">
@@ -100,180 +98,142 @@
                         <span class="skill-tag">Video Editing (DaVinci Resolve)</span>
                     </div>
                 </div>
-
             </div>
         </main>
 
-    <div id="projects" class="scroll-section full-screen-section">
+        <!-- PROJECTS: Software & Game Development -->
+        <div id="projects" class="scroll-section full-screen-section">
             <div class="projects-marquee">
                 <div class="marquee-track">
-                    <span>Software & Application Development</span>
-                    <span class="outline">Software & Application Development</span>
-                    <span>Software & Application Development</span>
-                    <span class="outline">Software & Application Development</span>
-                    <span>Software & Application Development</span>
-                    <span class="outline">Software & Application Development</span>
+                    <span>Software & Game Development</span>
+                    <span class="outline">Software & Game Development</span>
+                    <span>Software & Game Development</span>
+                    <span class="outline">Software & Game Development</span>
+                    <span>Software & Game Development</span>
+                    <span class="outline">Software & Game Development</span>
                 </div>
             </div>
 
             <section class="projects-section">
-                <div class="owl-carousel custom-carousel owl-theme">
-                    
-                    <div class="item active" style="background-image: url(Assets/projects-logo/cliftunes_logo_2.png) ;background-size: cover;">
-                        <div class="item-desc">
-                            <h3>Cliftunes</h3>
-                            <p>A cross-platform e-commerce mobile and web application for Clifton Guitars built with React Native, Tailwind CSS, and Supabase. It features secure authentication, product browsing, cart and checkout, order tracking, reviews, notifications, customer support, and an admin dashboard for managing products, orders, and reports.
-</p>
+                <h3 class="project-title"></h3>
+
+                <div class="carousel-container">
+                    <button class="nav-arrow left" aria-label="Previous project">‹</button>
+                    <div class="carousel-track">
+                        <!-- To add a project: copy one card, change the 3 values. Dots are generated automatically. -->
+                        <div class="card" data-title="Cliftunes"
+                             data-details="A cross-platform e-commerce mobile and web application for Clifton Guitars built with React Native, Tailwind CSS, and Supabase. It features secure authentication, product browsing, cart and checkout, order tracking, reviews, notifications, customer support, and an admin dashboard for managing products, orders, and reports.">
+                            <img src="Assets/projects-logo/cliftunes_logo_2.png" alt="Cliftunes">
+                        </div>
+                        <div class="card" data-title="Lost"
+                             data-details="Lost is an atmospheric, single-player horror experience built in Unity. The game challenges players to collect 10 documents and escape the dark, abandoned hospital while evading the relentless entity.">
+                            <img src="Assets/projects-logo/lost_logo.png" alt="Lost">
+                        </div>
+                        <div class="card" data-title="Asylum"
+                             data-details="A cooperative multiplayer survival horror game developed as a thesis project for PC. It features a retro PS1-inspired low-poly aesthetic and utilizes Goal-Oriented Action Planning (GOAP) to drive dynamic enemy behavior.">
+                            <img src="Assets/projects-logo/asylum_logo.png" alt="Asylum">
                         </div>
                     </div>
-
-                    <div class="item" style="background-image: url(Assets/projects-logo/lost_logo.png);">
-                        <div class="item-desc">
-                            <h3>Lost</h3>
-                            <p>Lost is an atmospheric, single-player horror experience built in Unity. The game challenges players to collect 10 documents and escape the dark, abandoned hospital while evading the relentless entity. </p>
-                        </div>
-                    </div>
-
-                    <div class="item" style="background-image: url('https://placehold.co/600x800/1e1e1e/3b82f6?text=Akyat+Bundok');">
-                        <div class="item-desc">
-                            <h3>Akyat Bundok</h3>
-                            <p>A PC-based 2.5D cooperative physics platformer featuring a custom shared ragdoll system, center of mass algorithms, and multiplayer synchronization.</p>
-                        </div>
-                    </div>
-
-                    <div class="item" style="background-image: url(Assets/projects-logo/asylum_cover.png);">
-                        <div class="item-desc">
-                            <h3>Asylum</h3>
-                            <p>A cooperative multiplayer horror game for PC. Designed with a retro PS1-style low-poly aesthetic and features Goal-Oriented Action Planning.</p>
-                        </div>
-                    </div>
-
-                    
-
+                    <button class="nav-arrow right" aria-label="Next project">›</button>
                 </div>
-            </section>
 
+                <p class="project-details"></p>
+                <div class="dots"></div>
+            </section>
+        </div>
+
+        <!-- MULTIMEDIA (hidden for now): uncomment this whole block AND the nav link above to enable
         <div id="multimedia" class="scroll-section full-screen-section">
             <div class="projects-marquee">
                 <div class="marquee-track">
-                    <span>Multimedia Projects </span>
-                    <span class="outline">Multimedia Projects </span>
-                    <span>Multimedia Projects </span>
-                    <span class="outline">Multimedia Projects</span>
-                    <span>Multimedia Projects </span>
-                    <span class="outline">Multimedia Projects</span>
+                    <span>Multimedia Design</span>
+                    <span class="outline">Multimedia Design</span>
+                    <span>Multimedia Design</span>
+                    <span class="outline">Multimedia Design</span>
+                    <span>Multimedia Design</span>
+                    <span class="outline">Multimedia Design</span>
                 </div>
             </div>
 
             <section class="netflix-carousel">
                 <div class="netflix-row">
                     <div class="netflix-row__inner">
-
                         <div class="tile">
-                            <div class="tile__media">
-                                <img class="tile__img" src="https://placehold.co/400x225/1e1e1e/3b82f6?text=Asylum" alt="Asylum" />
-                            </div>
-                            <div class="tile__details">
-                                <div class="tile__title">Asylum</div>
-                                <div class="tile__subtitle">PS1-Style Retro Horror</div>
-                            </div>
-                        </div>
-
-                        <div class="tile">
-                            <div class="tile__media">
-                                <img class="tile__img" src="https://placehold.co/400x225/1e1e1e/3b82f6?text=Akyat+Bundok" alt="Akyat Bundok" />
-                            </div>
+                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/3b82f6?text=Akyat+Bundok" alt="Akyat Bundok" /></div>
                             <div class="tile__details">
                                 <div class="tile__title">Akyat Bundok</div>
                                 <div class="tile__subtitle">PC Physics Platformer</div>
                             </div>
                         </div>
-
                         <div class="tile">
-                            <div class="tile__media">
-                                <img class="tile__img" src="https://placehold.co/400x225/1e1e1e/3b82f6?text=Kazuha+Edit" alt="Kazuha Edit" />
-                            </div>
+                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/3b82f6?text=Kazuha+Edit" alt="LE SSERAFIM Concept" /></div>
                             <div class="tile__details">
                                 <div class="tile__title">LE SSERAFIM Concept</div>
                                 <div class="tile__subtitle">DaVinci Resolve Edit</div>
                             </div>
                         </div>
-
                         <div class="tile">
-                            <div class="tile__media">
-                                <img class="tile__img" src="https://placehold.co/400x225/1e1e1e/3b82f6?text=Unsaid+Feelings" alt="Unsaid Feelings" />
-                            </div>
+                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/3b82f6?text=Unsaid+Feelings" alt="Unsaid Feelings" /></div>
                             <div class="tile__details">
                                 <div class="tile__title">Unsaid Feelings</div>
                                 <div class="tile__subtitle">Tondo Horror Experience</div>
                             </div>
                         </div>
-
                     </div>
                 </div>
             </section>
         </div>
+        -->
 
+        <!-- CONTACTS -->
         <footer id="contacts" class="contacts-section scroll-section full-screen-section">
+            <div class="projects-marquee">
+                <div class="marquee-track">
+                    <span>Contact Information</span>
+                    <span class="outline">Contact Information</span>
+                    <span>Contact Information</span>
+                    <span class="outline">Contact Information</span>
+                    <span>Contact Information</span>
+                    <span class="outline">Contact Information</span>
+                </div>
+            </div>
+
             <h2>Let's Connect</h2>
             <p>I'm currently open for new opportunities and collaborations.</p>
 
-    <div class="social-grid">
+            <div class="social-grid">
                 <a href="#" class="social-card github secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z">
-                    <div class="social-icon">
-                        <i class="fab fa-github"></i>
-                    </div>
+                    <div class="social-icon"><i class="fab fa-github"></i></div>
                     <span>GitHub</span>
                 </a>
-
                 <a href="#" class="social-card discord secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw">
-                    <div class="social-icon">
-                        <i class="fab fa-discord"></i>
-                    </div>
+                    <div class="social-icon"><i class="fab fa-discord"></i></div>
                     <span>Discord</span>
                 </a>
-
                 <a href="#" class="social-card facebook secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ==">
-                    <div class="social-icon">
-                        <i class="fab fa-facebook-f"></i>
-                    </div>
+                    <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
                     <span>Facebook</span>
                 </a>
-
                 <a href="#" class="social-card instagram secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8=">
-                    <div class="social-icon">
-                        <i class="fab fa-instagram"></i>
-                    </div>
+                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
                     <span>Instagram</span>
                 </a>
-
                 <a href="#" class="social-card tiktok secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj">
-                    <div class="social-icon">
-                        <i class="fab fa-tiktok"></i>
-                    </div>
+                    <div class="social-icon"><i class="fab fa-tiktok"></i></div>
                     <span>TikTok</span>
                 </a>
-
                 <a href="#" class="social-card phone secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="dGVsOis2Mzk0NTUyOTA4Mzc=">
-                    <div class="social-icon">
-                        <i class="fas fa-phone-alt"></i>
-                    </div>
+                    <div class="social-icon"><i class="fas fa-phone-alt"></i></div>
                     <span>Contact</span>
                 </a>
-
-                <a href="#" class="social-card gmail secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="bWFpbHRvOmxhcnNwb25zN0BnbWFpbC5jb20=">
-                    <div class="social-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <span>Gmail</span>
-                </a>
             </div>
-    
+
+            <a href="#" class="contact-btn secure-link" data-secure="bWFpbHRvOmxhcnNwb25zN0BnbWFpbC5jb20=">Send me an email</a>
+        </footer>
+
+    </div><!-- /.portfolio-wrapper -->
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
     <script src="script.js"></script>
-</body>
-</html>
 </body>
 </html>
