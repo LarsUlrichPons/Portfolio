@@ -114,35 +114,39 @@
                 </div>
             </div>
 
-            <section class="projects-section">
-                <h3 class="project-title"></h3>
-
-                <div class="carousel-container">
-                    <button class="nav-arrow left" aria-label="Previous project">‹</button>
-                    <div class="carousel-track">
-                        <!-- To add a project: copy one card, change the 3 values. Dots are generated automatically. -->
-                        <div class="card" data-title="Cliftunes"
-                             data-details="A cross-platform e-commerce mobile and web application for Clifton Guitars built with React Native, Tailwind CSS, and Supabase. It features secure authentication, product browsing, cart and checkout, order tracking, reviews, notifications, customer support, and an admin dashboard for managing products, orders, and reports.">
-                            <img src="Assets/projects-logo/cliftunes_logo_2.png" alt="Cliftunes">
-                        </div>
-                        <div class="card" data-title="Lost"
-                             data-details="Lost is an atmospheric, single-player horror experience built in Unity. The game challenges players to collect 10 documents and escape the dark, abandoned hospital while evading the relentless entity.">
-                            <img src="Assets/projects-logo/lost_logo.png" alt="Lost">
-                        </div>
-                        <div class="card" data-title="Asylum"
-                             data-details="A cooperative multiplayer survival horror game developed as a thesis project for PC. It features a retro PS1-inspired low-poly aesthetic and utilizes Goal-Oriented Action Planning (GOAP) to drive dynamic enemy behavior.">
-                            <img src="Assets/projects-logo/asylum_logo.png" alt="Asylum">
-                        </div>
-                    </div>
-                    <button class="nav-arrow right" aria-label="Next project">›</button>
-                </div>
-
-                <p class="project-details"></p>
-                <div class="dots"></div>
+            <section class="proj-section">
+                <!-- Cards are generated from the "projects" list in script.js -->
+                <div class="proj-grid" id="projGrid"></div>
             </section>
+
+            <div class="proj-modal" id="projModal" aria-hidden="true">
+                <div class="proj-modal__box" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+                    <button class="proj-modal__close" aria-label="Close project details">×</button>
+
+                    <div class="slider">
+                        <div class="slider__track"></div>
+                        <button class="slider__btn prev" aria-label="Previous image">‹</button>
+                        <button class="slider__btn next" aria-label="Next image">›</button>
+                        <div class="slider__dots"></div>
+                    </div>
+
+                    <div class="proj-modal__body">
+                        <h3 class="proj-modal__title" id="pmTitle"></h3>
+                        <p class="proj-modal__meta"></p>
+                        <p class="proj-modal__detail"></p>
+                        <p class="proj-modal__role"></p>
+                        <p class="proj-modal__label"><i class="fas fa-bolt"></i> Key features</p>
+                        <ul class="proj-modal__features"></ul>
+                        <div class="proj-modal__tags"></div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- MULTIMEDIA (hidden for now): uncomment this whole block AND the nav link above to enable
+        <!-- MULTIMEDIA (hidden for now): to enable, uncomment this whole block AND the nav link above.
+             Each tile needs: data-color (glow color behind the row), data-type (image, video or embed),
+             data-src (image or video file, or an embed URL such as a YouTube embed link), data-desc (short text).
+
         <div id="multimedia" class="scroll-section full-screen-section">
             <div class="projects-marquee">
                 <div class="marquee-track">
@@ -158,22 +162,22 @@
             <section class="netflix-carousel">
                 <div class="netflix-row">
                     <div class="netflix-row__inner">
-                        <div class="tile">
-                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/3b82f6?text=Akyat+Bundok" alt="Akyat Bundok" /></div>
+                        <div class="tile" tabindex="0" role="button" data-color="#22c55e" data-type="image" data-src="https://placehold.co/1280x720/1e1e1e/22c55e?text=Akyat+Bundok" data-desc="A physics platformer for PC.">
+                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/22c55e?text=Akyat+Bundok" alt="Akyat Bundok" /></div>
                             <div class="tile__details">
                                 <div class="tile__title">Akyat Bundok</div>
                                 <div class="tile__subtitle">PC Physics Platformer</div>
                             </div>
                         </div>
-                        <div class="tile">
-                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/3b82f6?text=Kazuha+Edit" alt="LE SSERAFIM Concept" /></div>
+                        <div class="tile" tabindex="0" role="button" data-color="#f43f5e" data-type="image" data-src="https://placehold.co/1280x720/1e1e1e/f43f5e?text=LE+SSERAFIM" data-desc="A concept video edit made in DaVinci Resolve.">
+                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/f43f5e?text=LE+SSERAFIM" alt="LE SSERAFIM Concept" /></div>
                             <div class="tile__details">
                                 <div class="tile__title">LE SSERAFIM Concept</div>
                                 <div class="tile__subtitle">DaVinci Resolve Edit</div>
                             </div>
                         </div>
-                        <div class="tile">
-                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/3b82f6?text=Unsaid+Feelings" alt="Unsaid Feelings" /></div>
+                        <div class="tile" tabindex="0" role="button" data-color="#a855f7" data-type="image" data-src="https://placehold.co/1280x720/1e1e1e/a855f7?text=Unsaid+Feelings" data-desc="A horror experience set in Tondo.">
+                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/a855f7?text=Unsaid+Feelings" alt="Unsaid Feelings" /></div>
                             <div class="tile__details">
                                 <div class="tile__title">Unsaid Feelings</div>
                                 <div class="tile__subtitle">Tondo Horror Experience</div>
@@ -182,6 +186,17 @@
                     </div>
                 </div>
             </section>
+
+            <div class="lightbox" id="lightbox" aria-hidden="true">
+                <div class="lightbox__box" role="dialog" aria-modal="true" aria-label="Project preview">
+                    <button class="lightbox__close" aria-label="Close preview">×</button>
+                    <div class="lightbox__media"></div>
+                    <div class="lightbox__caption">
+                        <h3></h3>
+                        <p></p>
+                    </div>
+                </div>
+            </div>
         </div>
         -->
 
