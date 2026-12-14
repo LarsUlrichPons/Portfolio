@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lars Ulrich J. Pons - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css?family=Quattrocento+Sans" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -63,45 +61,73 @@
         <header class="navbar">
             <nav>
                 <ul class="nav-links">
-                    <li><a href="#about" class="active">About</a></li>
+                    <li><a href="#about" class="active">Home</a></li>
+                    <li><a href="#stack">Stack</a></li>
                     <li><a href="#projects">Projects</a></li>
-                    <!-- MULTIMEDIA NAV: uncomment this line (and the section below) to enable -->
-                    <!-- <li><a href="#multimedia">Multimedia</a></li> -->
                     <li><a href="#contacts">Contacts</a></li>
                 </ul>
             </nav>
         </header>
 
-        <!-- ABOUT -->
+        <!-- HOME -->
         <main id="about" class="hero-section scroll-section">
-            <div class="profile-card">
-                <img src="./Assets/lars_2.jpg" alt="Lars Ulrich J. Pons">
-            </div>
-
-            <div class="hero-text">
-                <p class="greeting">Hello, I'm</p>
-                <h1 class="name">Lars Ulrich J. Pons</h1>
-                <p class="bio">
-                    A hardworking and passionate Computer Science student with a
-                    strong foundation in front-end development and multimedia design.
-                    Looking for a creative and collaborative environment where I can
-                    apply my skills, contribute to engaging projects, and continue to
-                    grow professionally.
-                </p>
-
-                <div class="core-skills">
-                    <h3>Core Skills</h3>
-                    <div class="skills-grid">
-                        <span class="skill-tag">Front-end (React Native, HTML, CSS, JS)</span>
-                        <span class="skill-tag">UI/UX Design (Figma)</span>
-                        <span class="skill-tag">2D & 3D Game Dev (Unity)</span>
-                        <span class="skill-tag">Video Editing (DaVinci Resolve)</span>
+            <div class="hero-main">
+                <div class="hero-text">
+                    <p class="greeting">Hello, I'm</p>
+                    <h1 class="name">Lars Ulrich J. Pons</h1>
+                    <p class="role" aria-label="Undergrad Student"><span id="roleText">Undergrad Student</span></p>
+                    <p class="bio">
+                        I design and build responsive web and mobile interfaces as a Front-End
+                        Developer and UI/UX Designer, bringing a creative edge from multimedia
+                        arts, cinematography, and video editing into every project.
+                    </p>
+                    <div class="hero-social">
+                        <a href="#" class="secure-link" aria-label="GitHub" data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z"><i class="fab fa-github"></i></a>
+                        <a href="#" class="secure-link" aria-label="Facebook" data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ=="><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="secure-link" aria-label="Instagram" data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8="><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="secure-link" aria-label="TikTok" data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="secure-link" aria-label="Discord" data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw"><i class="fab fa-discord"></i></a>
                     </div>
                 </div>
+
+                <div class="profile-card" data-tilt data-tilt-max="6">
+                    <img src="./Assets/lars_2.jpg" alt="Lars Ulrich J. Pons">
+                </div>
+            </div>
+
+            <!-- Set data-count to your real numbers. "auto" counts the project cards. -->
+            <div class="stats">
+                <a href="#projects" class="stat-card glow-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.12">
+                    <div><div class="stat-num" data-count="auto">0</div><div class="stat-label">Projects</div></div>
+                    <i class="fa-regular fa-folder stat-icon"></i><span class="stat-arrow">→</span>
+                </a>
+                <a class="stat-card glow-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.12">
+                    <div><div class="stat-num" data-count="0">0</div><div class="stat-label">Experience</div></div>
+                    <i class="fa-regular fa-address-card stat-icon"></i><span class="stat-arrow">→</span>
+                </a>
+                <a class="stat-card glow-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.12">
+                    <div><div class="stat-num" data-count="0">0</div><div class="stat-label">Credentials</div></div>
+                    <i class="fa-solid fa-graduation-cap stat-icon"></i><span class="stat-arrow">→</span>
+                </a>
             </div>
         </main>
 
-        <!-- PROJECTS: Software & Game Development -->
+        <!-- LEARNING STACK (cards are generated from the "stack" list in fx.js) -->
+        <div id="stack" class="scroll-section full-screen-section">
+            <div class="projects-marquee">
+                <div class="marquee-track">
+                    <span>Learning Stack</span>
+                    <span class="outline">Learning Stack</span>
+                    <span>Learning Stack</span>
+                    <span class="outline">Learning Stack</span>
+                    <span>Learning Stack</span>
+                    <span class="outline">Learning Stack</span>
+                </div>
+            </div>
+            <div class="stack-grid" id="stackGrid"></div>
+        </div>
+
+        <!-- PROJECTS: Software & Game Development (unchanged) -->
         <div id="projects" class="scroll-section full-screen-section">
             <div class="projects-marquee">
                 <div class="marquee-track">
@@ -115,7 +141,6 @@
             </div>
 
             <section class="proj-section">
-                <!-- Cards are generated from the "projects" list in script.js -->
                 <div class="proj-grid" id="projGrid"></div>
             </section>
 
@@ -143,63 +168,6 @@
             </div>
         </div>
 
-        <!-- MULTIMEDIA (hidden for now): to enable, uncomment this whole block AND the nav link above.
-             Each tile needs: data-color (glow color behind the row), data-type (image, video or embed),
-             data-src (image or video file, or an embed URL such as a YouTube embed link), data-desc (short text).
-
-        <div id="multimedia" class="scroll-section full-screen-section">
-            <div class="projects-marquee">
-                <div class="marquee-track">
-                    <span>Multimedia Design</span>
-                    <span class="outline">Multimedia Design</span>
-                    <span>Multimedia Design</span>
-                    <span class="outline">Multimedia Design</span>
-                    <span>Multimedia Design</span>
-                    <span class="outline">Multimedia Design</span>
-                </div>
-            </div>
-
-            <section class="netflix-carousel">
-                <div class="netflix-row">
-                    <div class="netflix-row__inner">
-                        <div class="tile" tabindex="0" role="button" data-color="#22c55e" data-type="image" data-src="https://placehold.co/1280x720/1e1e1e/22c55e?text=Akyat+Bundok" data-desc="A physics platformer for PC.">
-                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/22c55e?text=Akyat+Bundok" alt="Akyat Bundok" /></div>
-                            <div class="tile__details">
-                                <div class="tile__title">Akyat Bundok</div>
-                                <div class="tile__subtitle">PC Physics Platformer</div>
-                            </div>
-                        </div>
-                        <div class="tile" tabindex="0" role="button" data-color="#f43f5e" data-type="image" data-src="https://placehold.co/1280x720/1e1e1e/f43f5e?text=LE+SSERAFIM" data-desc="A concept video edit made in DaVinci Resolve.">
-                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/f43f5e?text=LE+SSERAFIM" alt="LE SSERAFIM Concept" /></div>
-                            <div class="tile__details">
-                                <div class="tile__title">LE SSERAFIM Concept</div>
-                                <div class="tile__subtitle">DaVinci Resolve Edit</div>
-                            </div>
-                        </div>
-                        <div class="tile" tabindex="0" role="button" data-color="#a855f7" data-type="image" data-src="https://placehold.co/1280x720/1e1e1e/a855f7?text=Unsaid+Feelings" data-desc="A horror experience set in Tondo.">
-                            <div class="tile__media"><img class="tile__img" src="https://placehold.co/400x225/1e1e1e/a855f7?text=Unsaid+Feelings" alt="Unsaid Feelings" /></div>
-                            <div class="tile__details">
-                                <div class="tile__title">Unsaid Feelings</div>
-                                <div class="tile__subtitle">Tondo Horror Experience</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <div class="lightbox" id="lightbox" aria-hidden="true">
-                <div class="lightbox__box" role="dialog" aria-modal="true" aria-label="Project preview">
-                    <button class="lightbox__close" aria-label="Close preview">×</button>
-                    <div class="lightbox__media"></div>
-                    <div class="lightbox__caption">
-                        <h3></h3>
-                        <p></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        -->
-
         <!-- CONTACTS -->
         <footer id="contacts" class="contacts-section scroll-section full-screen-section">
             <div class="projects-marquee">
@@ -217,30 +185,12 @@
             <p>I'm currently open for new opportunities and collaborations.</p>
 
             <div class="social-grid">
-                <a href="#" class="social-card github secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z">
-                    <div class="social-icon"><i class="fab fa-github"></i></div>
-                    <span>GitHub</span>
-                </a>
-                <a href="#" class="social-card discord secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw">
-                    <div class="social-icon"><i class="fab fa-discord"></i></div>
-                    <span>Discord</span>
-                </a>
-                <a href="#" class="social-card facebook secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ==">
-                    <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
-                    <span>Facebook</span>
-                </a>
-                <a href="#" class="social-card instagram secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8=">
-                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
-                    <span>Instagram</span>
-                </a>
-                <a href="#" class="social-card tiktok secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj">
-                    <div class="social-icon"><i class="fab fa-tiktok"></i></div>
-                    <span>TikTok</span>
-                </a>
-                <a href="#" class="social-card phone secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="dGVsOis2Mzk0NTUyOTA4Mzc=">
-                    <div class="social-icon"><i class="fas fa-phone-alt"></i></div>
-                    <span>Contact</span>
-                </a>
+                <a href="#" class="social-card github secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z"><div class="social-icon"><i class="fab fa-github"></i></div><span>GitHub</span></a>
+                <a href="#" class="social-card discord secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw"><div class="social-icon"><i class="fab fa-discord"></i></div><span>Discord</span></a>
+                <a href="#" class="social-card facebook secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ=="><div class="social-icon"><i class="fab fa-facebook-f"></i></div><span>Facebook</span></a>
+                <a href="#" class="social-card instagram secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8="><div class="social-icon"><i class="fab fa-instagram"></i></div><span>Instagram</span></a>
+                <a href="#" class="social-card tiktok secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj"><div class="social-icon"><i class="fab fa-tiktok"></i></div><span>TikTok</span></a>
+                <a href="#" class="social-card phone secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="dGVsOis2Mzk0NTUyOTA4Mzc="><div class="social-icon"><i class="fas fa-phone-alt"></i></div><span>Contact</span></a>
             </div>
 
             <a href="#" class="contact-btn secure-link" data-secure="bWFpbHRvOmxhcnNwb25zN0BnbWFpbC5jb20=">Send me an email</a>

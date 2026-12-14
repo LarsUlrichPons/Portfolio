@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const loader = document.getElementById("loader");
     const portfolio = document.getElementById("portfolio");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // === 1. DIGITAL SCRAMBLE EFFECT ===
     const scrambleLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*()_+1234567890";
@@ -34,32 +35,26 @@ document.addEventListener("DOMContentLoaded", () => {
         setTimeout(() => {
             loader.style.display = "none";
             portfolio.style.display = "block";
-
             const mainName = document.querySelector(".name");
             if (mainName) digitalScramble(mainName);
-            document.querySelectorAll(".skill-tag").forEach(digitalScramble);
         }, 500);
     }, 3000);
 
     // === 3. NAV ACTIVE STATE ===
-    // Observes inside the scrolling wrapper. #multimedia gets its own nav link
-    // automatically once you uncomment it in the HTML (no special-casing needed).
     const sections = document.querySelectorAll(".scroll-section");
     const navLinks = document.querySelectorAll(".nav-links a");
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (!entry.isIntersecting) return;
-
             const id = entry.target.getAttribute("id");
-            entry.target.classList.add("in-view"); // triggers the card reveal
+            entry.target.classList.add("in-view"); // triggers the card reveals
             navLinks.forEach(link => link.classList.remove("active"));
             const activeLink = document.querySelector(`.nav-links a[href="#${id}"]`);
             if (activeLink) activeLink.classList.add("active");
 
             const sectionTitle = entry.target.querySelector("h2");
             if (sectionTitle) digitalScramble(sectionTitle);
-            entry.target.querySelectorAll(".skill-tag").forEach(digitalScramble);
         });
     }, { root: portfolio, threshold: 0.5 });
 
@@ -75,10 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
             meta: "PBL project · University of Makati · May 2026 · Team of 4",
             role: "Project Manager, System Analyst, Frontend & UI/UX Developer",
             thumb: "Assets/projects-logo/cliftunes_logo_2.png",
-            // Add screenshots to `images`, for example: "Assets/projects/cliftunes/1.png",
-            images: [
-                "Assets/projects-logo/cliftunes_logo_2.png"
-            ],
+            images: ["Assets/projects-logo/cliftunes_logo_2.png"],
             detail: "A cross-platform (web and mobile) e-commerce app for Clifton Guitars, a local guitar manufacturer and retailer. It modernizes digital sales, order fulfillment, customer support, and inventory analytics through separate Customer and Admin modules.",
             features: [
                 "Sign-up with email verification, OTP password recovery, and profile setup",
@@ -94,9 +86,7 @@ document.addEventListener("DOMContentLoaded", () => {
             title: "Lost",
             brief: "Single-player horror: collect 10 documents and escape.",
             thumb: "Assets/projects-logo/lost_logo.png",
-            images: [
-                "Assets/projects-logo/lost_logo.png"
-            ],
+            images: ["Assets/projects-logo/lost_logo.png"],
             detail: "Lost is an atmospheric, single-player horror experience built in Unity. The game challenges players to collect 10 documents and escape the dark, abandoned hospital while evading the relentless entity.",
             features: ["Atmospheric horror", "Collect 10 documents", "Escape an abandoned hospital", "Evade a relentless entity"],
             tech: ["Unity", "Horror", "Single-player"]
@@ -107,10 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
             meta: "Thesis project · University of Makati · Team of 4",
             role: "Level Designer, Documentation, System Analyst, Project Manager",
             thumb: "Assets/projects-logo/asylum_logo.png",
-            // Add screenshots here, for example: "Assets/projects/asylum/1.jpg",
-            images: [
-                "Assets/projects-logo/asylum_logo.png"
-            ],
+            images: ["Assets/projects-logo/asylum_logo.png"],
             detail: "A PC retro PlayStation 1-styled cooperative tactical survival game set in an abandoned psychiatric hospital. Enemies decide what to do with Goal-Oriented Action Planning (GOAP), and the hospital layout is shuffled every session from modular room prefabs using the Fisher-Yates algorithm.",
             features: [
                 "Steam lobbies with server-authoritative multiplayer",
@@ -264,95 +251,18 @@ document.addEventListener("DOMContentLoaded", () => {
         if (slideCount > 1 && Math.abs(diff) > 50) showSlide(slide + (diff > 0 ? 1 : -1));
     });
 
-    // === 5. MULTIMEDIA: COLOR GLOW + LIGHTBOX (runs only when the section is enabled) ===
-    const mm = document.getElementById("multimedia");
-    if (mm) {
-        const tiles = mm.querySelectorAll(".tile");
-        const lightbox = document.getElementById("lightbox");
-        const mediaBox = lightbox.querySelector(".lightbox__media");
-        const capTitle = lightbox.querySelector("h3");
-        const capText = lightbox.querySelector("p");
-        const closeBtn = lightbox.querySelector(".lightbox__close");
-        const defaultGlow = "rgba(59, 130, 246, 0.3)";
-        let lastTile = null;
-        let isOpen = false;
-
-        const setGlow = (hex) => {
-            if (!hex) return mm.style.setProperty("--glow", defaultGlow);
-            const n = parseInt(hex.slice(1), 16);
-            mm.style.setProperty("--glow", `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, 0.4)`);
-        };
-
-        function openLightbox(tile) {
-            const { type, src, desc, color } = tile.dataset;
-            const title = tile.querySelector(".tile__title").textContent;
-            let el;
-            if (type === "video") {
-                el = document.createElement("video");
-                Object.assign(el, { src, controls: true, autoplay: true, playsInline: true });
-            } else if (type === "embed") {
-                el = document.createElement("iframe");
-                Object.assign(el, { src, title, allowFullscreen: true });
-                el.allow = "autoplay; fullscreen";
-            } else {
-                el = document.createElement("img");
-                Object.assign(el, { src, alt: title });
-            }
-            mediaBox.replaceChildren(el);
-            capTitle.textContent = title;
-            capText.textContent = desc || tile.querySelector(".tile__subtitle").textContent;
-
-            lastTile = tile;
-            isOpen = true;
-            setGlow(color);
-            portfolio.style.overflowY = "hidden"; // stop the page scrolling behind the popup
-            lightbox.classList.add("open");
-            lightbox.setAttribute("aria-hidden", "false");
-            closeBtn.focus();
-        }
-
-        function closeLightbox() {
-            if (!isOpen) return;
-            isOpen = false;
-            lightbox.classList.remove("open");
-            lightbox.setAttribute("aria-hidden", "true");
-            mediaBox.replaceChildren(); // also stops any playing video
-            portfolio.style.overflowY = "";
-            setGlow(null);
-            if (lastTile) lastTile.focus();
-        }
-
-        tiles.forEach(tile => {
-            tile.addEventListener("mouseenter", () => !isOpen && setGlow(tile.dataset.color));
-            tile.addEventListener("mouseleave", () => !isOpen && setGlow(null));
-            tile.addEventListener("focus", () => !isOpen && setGlow(tile.dataset.color));
-            tile.addEventListener("blur", () => !isOpen && setGlow(null));
-            tile.addEventListener("click", () => openLightbox(tile));
-            tile.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(tile); }
-            });
-        });
-
-        closeBtn.addEventListener("click", closeLightbox);
-        lightbox.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-        document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLightbox(); });
-    }
-
-    // === 6. SECURE CONTACT LINKS ===
+    // === 5. SECURE CONTACT LINKS ===
     document.querySelectorAll(".secure-link").forEach(link => {
         link.addEventListener("click", function (e) {
             e.preventDefault();
             const realLink = atob(this.getAttribute("data-secure"));
-            if (realLink.startsWith("http")) {
-                window.open(realLink, "_blank");
-            } else {
-                window.location.href = realLink;
-            }
+            if (realLink.startsWith("http")) window.open(realLink, "_blank");
+            else window.location.href = realLink;
         });
     });
 
-    // === 7. CUSTOM CURSOR (desktop mouse only; touch devices keep their normal behavior) ===
-    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    // === 6. CUSTOM CURSOR (desktop mouse only) ===
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
         const root = document.documentElement;
         const dot = document.createElement("div");
         const ring = document.createElement("div");
@@ -361,24 +271,18 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.append(ring, dot);
         root.classList.add("has-custom-cursor");
 
-        const smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.18;
-        const interactive = "a, button, [role='button'], .skill-tag, .social-card, .tile, .proj-card";
+        const smooth = reduce ? 1 : 0.18;
+        const interactive = "a, button, [role='button'], .social-card, .proj-card, .stack-card, .chip";
         let x = -100, y = -100, rx = x, ry = y, shown = false;
 
         document.addEventListener("mousemove", (e) => {
             x = e.clientX;
             y = e.clientY;
             dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-            if (!shown) {
-                shown = true;
-                rx = x;
-                ry = y;
-                root.classList.add("cursor-active");
-            }
+            if (!shown) { shown = true; rx = x; ry = y; root.classList.add("cursor-active"); }
         });
 
-        // The ring trails the dot a little
-        (function follow() {
+        (function follow() { // the ring trails the dot a little
             rx += (x - rx) * smooth;
             ry += (y - ry) * smooth;
             ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
@@ -387,7 +291,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.addEventListener("mouseover", (e) => {
             root.classList.toggle("cursor-hover", !!e.target.closest(interactive));
-            // Embedded videos/iframes swallow mouse events, so give them the normal cursor
             root.classList.toggle("cursor-native", !!e.target.closest("iframe, video"));
         });
         document.addEventListener("mousedown", () => root.classList.add("cursor-down"));
@@ -396,4 +299,229 @@ document.addEventListener("DOMContentLoaded", () => {
         root.addEventListener("mouseenter", () => { if (shown) root.classList.add("cursor-active"); });
     }
 
+    // === 7. CONSTELLATION BACKGROUND: a few slow stars, faint lines between neighbours, and lines that reach toward your cursor ===
+    const cv = document.createElement("canvas");
+    cv.id = "bg-canvas";
+    document.body.prepend(cv);
+    const ctx = cv.getContext("2d");
+    const mouse = { x: -999, y: -999 };
+    let W, H, dots = [];
+
+    function spawn() {
+        const dpr = Math.min(devicePixelRatio || 1, 2);
+        W = innerWidth; H = innerHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.max(25, Math.min(70, Math.round(W * H / 22000)));
+        dots = Array.from({ length: n }, () => {
+            const bx = (Math.random() - 0.5) * 0.25, by = (Math.random() - 0.5) * 0.25;
+            return { x: Math.random() * W, y: Math.random() * H, bx, by, vx: bx, vy: by, r: Math.random() * 1.1 + 0.6 };
+        });
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, W, H);
+        for (const d of dots) {
+            d.x += d.vx; d.y += d.vy;
+            if (d.x < -10) d.x = W + 10; else if (d.x > W + 10) d.x = -10;
+            if (d.y < -10) d.y = H + 10; else if (d.y > H + 10) d.y = -10;
+        }
+        ctx.fillStyle = "rgba(126, 232, 208, 0.5)";
+        for (const d of dots) { ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, 6.283); ctx.fill(); }
+        ctx.lineWidth = 1;
+        for (let i = 0; i < dots.length; i++) {
+            const a = dots[i];
+            for (let j = i + 1; j < dots.length; j++) {
+                const b = dots[j], dist = Math.hypot(a.x - b.x, a.y - b.y);
+                if (dist < 110) {
+                    ctx.strokeStyle = `rgba(126, 232, 208, ${(1 - dist / 110) * 0.14})`;
+                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                }
+            }
+            const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+            if (md < 150) {
+                ctx.strokeStyle = `rgba(43, 140, 255, ${(1 - md / 150) * 0.35})`;
+                ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+            }
+        }
+    }
+
+    spawn();
+    addEventListener("resize", () => { spawn(); if (reduce) draw(); });
+    addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    document.addEventListener("mouseleave", () => { mouse.x = mouse.y = -999; });
+    if (reduce) draw();
+    else (function loop() { if (!document.hidden) draw(); requestAnimationFrame(loop); })();
+
+    // === 8. ROTATING ROLE (typewriter). Edit this list to change the titles. ===
+    const roles = ["Undergrad Student", "Gamer", "Front-End Developer", "UI/UX Designer", "Game Developer", "Video Editor"];
+    const roleEl = document.getElementById("roleText");
+    if (roleEl && !reduce) {
+        let r = 0, c = roles[0].length, deleting = true;
+        const tick = () => {
+            const word = roles[r];
+            c += deleting ? -1 : 1;
+            roleEl.textContent = word.slice(0, c);
+            let delay = deleting ? 35 : 75;
+            if (!deleting && c === word.length) { deleting = true; delay = 1600; }
+            else if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; delay = 300; }
+            setTimeout(tick, delay);
+        };
+        setTimeout(tick, 5000); // lets "Undergrad Student" show first, after the loader
+    }
+
+    // Entrance animation: each section's contents rise in one after another when you reach it
+    const reveal = sel => document.querySelectorAll(sel).forEach((el, i) => {
+        el.classList.add("reveal");
+        el.style.setProperty("--d", i);
+    });
+    reveal("#about .hero-text > *, #about .profile-card, #about .stat-card");
+    reveal("#stack .projects-marquee");
+    reveal("#projects .projects-marquee");
+    reveal("#contacts .projects-marquee, #contacts h2, #contacts > p, #contacts .social-card, #contacts .contact-btn");
+
+    // === 9. STAT COUNTERS (count up when they first appear) ===
+    function countUp(n) {
+        const to = +n.dataset.count;
+        if (!to || reduce) { n.textContent = to; return; }
+        const t0 = performance.now();
+        (function s(now) {
+            const p = Math.min((now - t0) / 1200, 1);
+            n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(s);
+        })(t0);
+    }
+    const countIO = new IntersectionObserver(es => es.forEach(en => {
+        if (!en.isIntersecting) return;
+        countIO.unobserve(en.target);
+        countUp(en.target);
+    }), { root: portfolio, threshold: 0.6 });
+    document.querySelectorAll(".stat-num").forEach(n => {
+        if (n.dataset.count === "auto") n.dataset.count = document.querySelectorAll(".proj-card").length;
+        countIO.observe(n);
+    });
+
+    // === 10. LEARNING STACK CARDS. Edit this list: [label shown on hover, Font Awesome icon] ===
+    const stack = [
+        { t: "Programming", i: "fa-regular fa-file-code", d: "Core languages and programming fundamentals",
+          c: [["C#", "fas fa-hashtag"], ["TypeScript", "fas fa-code"], ["JavaScript", "fab fa-js"]] },
+        { t: "Game Development", i: "fas fa-gamepad", d: "Building interactive experiences and games",
+          c: [["Unity", "fab fa-unity"], ["FishNet", "fas fa-network-wired"], ["Steamworks", "fab fa-steam"]] },
+        { t: "Web Development", i: "fas fa-globe", d: "Creating responsive web and mobile applications",
+          c: [["HTML", "fab fa-html5"], ["CSS", "fab fa-css3-alt"], ["JavaScript", "fab fa-js"], ["React Native", "fab fa-react"], ["Tailwind CSS", "fas fa-wind"]] },
+        { t: "Tools & Software", i: "fas fa-screwdriver-wrench", d: "Essential tools for development and workflow",
+          c: [["Git", "fab fa-git-alt"], ["GitHub", "fab fa-github"], ["VS Code", "fas fa-terminal"], ["Figma", "fab fa-figma"]] },
+        { t: "Multimedia", i: "fas fa-circle-play", d: "Editing and creating visual content",
+          c: [["DaVinci Resolve", "fas fa-film"]] },
+        { t: "AI Tools", i: "fas fa-brain", d: "Tools that speed up learning and building",
+          c: [["ChatGPT", "fas fa-robot"], ["Claude", "fas fa-comment-dots"]] }
+    ];
+    // Official logos (Devicon / Simple Icons CDNs). Anything not listed falls back to its Font Awesome icon.
+    const di = n => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${n}/${n}-original.svg`;
+    const si = (n, hex = "") => `https://cdn.simpleicons.org/${n}${hex ? "/" + hex : ""}`;
+    const logos = {
+        "C#": di("csharp"), "TypeScript": di("typescript"), "JavaScript": di("javascript"),
+        "Unity": si("unity", "ffffff"), "Steamworks": si("steam", "ffffff"),
+        "HTML": di("html5"), "CSS": di("css3"), "React Native": di("react"), "Tailwind CSS": di("tailwindcss"),
+        "Git": di("git"), "GitHub": si("github", "ffffff"), "VS Code": di("vscode"), "Figma": di("figma"),
+        "DaVinci Resolve": si("davinciresolve", "ffffff"),
+        "Claude": si("claude")
+    };
+    const chip = (l, ic, k) => {
+        const fb = `<i class="${ic}"></i>`;
+        const img = logos[l]
+            ? `<img src="${logos[l]}" alt="" loading="lazy" data-fb='${fb}' onerror="this.outerHTML=this.dataset.fb">`
+            : fb;
+        return `<span class="chip" style="--c:${k}" title="${l}">${img}<em>${l}</em></span>`;
+    };
+    document.getElementById("stackGrid").innerHTML = stack.map((s, n) => `
+        <div class="stack-card glow-card" style="--i:${n}">
+            <div class="stack-head"><i class="${s.i}"></i><span>${s.t}</span></div>
+            <p class="stack-desc">${s.d}</p>
+            <div class="chips">${s.c.map(([l, ic], k) => chip(l, ic, k)).join("")}</div>
+        </div>`).join("");
+
+    // Mouse-following spotlight on cards + 3D tilt on the generated cards
+    document.addEventListener("pointermove", e => {
+        const card = e.target.closest && e.target.closest(".glow-card");
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+    if (window.VanillaTilt && !reduce) {
+        VanillaTilt.init(document.querySelectorAll(".stack-card"), { max: 8, speed: 500, glare: true, "max-glare": 0.12 });
+    }
+
+    // === 11. SMOOTH SECTION SNAPPING ===
+    // Mouse wheel / arrow keys glide one section at a time with easing. Sections taller than
+    // the screen scroll normally until you reach their edge. Touch keeps the native CSS snap.
+    const secs = [...sections];
+    const topOf = s => s.getBoundingClientRect().top + portfolio.scrollTop;
+    const here = () => {
+        const mid = portfolio.scrollTop + portfolio.clientHeight / 2;
+        return Math.max(0, secs.findIndex(s => mid >= topOf(s) && mid < topOf(s) + s.offsetHeight));
+    };
+    const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let busy = false, raf = 0;
+
+    function goTo(y, dur = 950) {
+        cancelAnimationFrame(raf);
+        const start = portfolio.scrollTop, delta = y - start;
+        if (!delta) return;
+        if (reduce) { portfolio.scrollTop = y; return; }
+        busy = true;
+        portfolio.style.scrollSnapType = "none";   // pause native snap while we animate
+        portfolio.style.scrollBehavior = "auto";
+        const t0 = performance.now();
+        (function frame(now) {
+            const p = Math.min((now - t0) / dur, 1);
+            portfolio.scrollTop = start + delta * ease(p);
+            if (p < 1) { raf = requestAnimationFrame(frame); return; }
+            portfolio.style.scrollSnapType = "";
+            portfolio.style.scrollBehavior = "";
+            setTimeout(() => { busy = false; }, 250);
+        })(t0);
+    }
+
+    // Returns true if it handled the scroll, false if the browser should scroll natively
+    function step(dir) {
+        const i = here(), s = secs[i], t = topOf(s), vh = portfolio.clientHeight, st = portfolio.scrollTop;
+        if (s.offsetHeight > vh + 4) {
+            if (dir > 0 && st + vh < t + s.offsetHeight - 4) return false;
+            if (dir < 0 && st > t + 4) return false;
+        }
+        const next = secs[i + dir];
+        if (!next) return true;
+        goTo(dir < 0 && next.offsetHeight > vh + 4 ? topOf(next) + next.offsetHeight - vh : topOf(next));
+        return true;
+    }
+
+    portfolio.addEventListener("wheel", e => {
+        if (e.ctrlKey || modalOpen) return;
+        if (!e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (busy) { e.preventDefault(); return; }
+        if (step(Math.sign(e.deltaY))) e.preventDefault();
+    }, { passive: false });
+
+    addEventListener("keydown", e => {
+        if (modalOpen || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.target.closest && e.target.closest("input, textarea, select")) return;
+        const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key];
+        if (!dir) return;
+        if (busy) { e.preventDefault(); return; }
+        if (step(dir)) e.preventDefault();
+    });
+
+    // Nav links and stat cards glide to their section too
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        const id = a.getAttribute("href");
+        if (id.length < 2) return;
+        a.addEventListener("click", e => {
+            const target = document.querySelector(id);
+            if (!target) return;
+            e.preventDefault();
+            goTo(topOf(target));
+        });
+    });
 });
