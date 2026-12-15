@@ -64,7 +64,8 @@
                     <li><a href="#about" class="active">Home</a></li>
                     <li><a href="#stack">Stack</a></li>
                     <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contacts">Contacts</a></li>
+                    <li><a href="#strengths">Strengths</a></li>
+                    <li><a href="#contacts">Contact</a></li>
                 </ul>
             </nav>
         </header>
@@ -82,11 +83,11 @@
                         arts, cinematography, and video editing into every project.
                     </p>
                     <div class="hero-social">
-                        <a href="#" class="secure-link" aria-label="GitHub" data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z"><i class="fab fa-github"></i></a>
-                        <a href="#" class="secure-link" aria-label="Facebook" data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ=="><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="secure-link" aria-label="Instagram" data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8="><i class="fab fa-instagram"></i></a>
-                        <a href="#" class="secure-link" aria-label="TikTok" data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj"><i class="fab fa-tiktok"></i></a>
-                        <a href="#" class="secure-link" aria-label="Discord" data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="secure-link" style="--k:0" aria-label="GitHub" data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z"><i class="fab fa-github"></i></a>
+                        <a href="#" class="secure-link" style="--k:1" aria-label="Facebook" data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ=="><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="secure-link" style="--k:2" aria-label="Instagram" data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8="><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="secure-link" style="--k:3" aria-label="TikTok" data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="secure-link" style="--k:4" aria-label="Discord" data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw"><i class="fab fa-discord"></i></a>
                     </div>
                 </div>
 
@@ -95,7 +96,7 @@
                 </div>
             </div>
 
-            <!-- Set data-count to your real numbers. "auto" counts the project cards. -->
+            <!-- Set data-count to your real numbers. "auto" counts the projects in script.js -->
             <div class="stats">
                 <a href="#projects" class="stat-card glow-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.12">
                     <div><div class="stat-num" data-count="auto">0</div><div class="stat-label">Projects</div></div>
@@ -114,87 +115,107 @@
 
         <!-- LEARNING STACK (cards are generated from the "stack" list in fx.js) -->
         <div id="stack" class="scroll-section full-screen-section">
-            <div class="projects-marquee">
-                <div class="marquee-track">
-                    <span>Learning Stack</span>
-                    <span class="outline">Learning Stack</span>
-                    <span>Learning Stack</span>
-                    <span class="outline">Learning Stack</span>
-                    <span>Learning Stack</span>
-                    <span class="outline">Learning Stack</span>
-                </div>
-            </div>
+            <header class="sec-head"><span class="sec-num">01</span><div><h2 class="sec-title">Learning Stack</h2><p class="sec-sub">The technologies and tools I work with.</p></div></header>
             <div class="stack-grid" id="stackGrid"></div>
         </div>
 
-        <!-- PROJECTS: Software & Game Development (unchanged) -->
-        <div id="projects" class="scroll-section full-screen-section">
-            <div class="projects-marquee">
-                <div class="marquee-track">
-                    <span>Software & Game Development</span>
-                    <span class="outline">Software & Game Development</span>
-                    <span>Software & Game Development</span>
-                    <span class="outline">Software & Game Development</span>
-                    <span>Software & Game Development</span>
-                    <span class="outline">Software & Game Development</span>
-                </div>
-            </div>
-
-            <section class="proj-section">
-                <div class="proj-grid" id="projGrid"></div>
-            </section>
+        <!-- PROJECTS (cards are generated from the "projects" list in script.js) -->
+        <section id="projects" class="scroll-section full-screen-section">
+            <header class="sec-head"><span class="sec-num">02</span><div><h2 class="sec-title">Software &amp; Game Development</h2><p class="sec-sub">Selected work. Click a project for the full details and repository.</p></div></header>
+            <div class="proj-list" id="projList"></div>
 
             <div class="proj-modal" id="projModal" aria-hidden="true">
                 <div class="proj-modal__box" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
                     <button class="proj-modal__close" aria-label="Close project details">×</button>
-
-                    <div class="slider">
-                        <div class="slider__track"></div>
-                        <button class="slider__btn prev" aria-label="Previous image">‹</button>
-                        <button class="slider__btn next" aria-label="Next image">›</button>
-                        <div class="slider__dots"></div>
-                    </div>
-
-                    <div class="proj-modal__body">
-                        <h3 class="proj-modal__title" id="pmTitle"></h3>
-                        <p class="proj-modal__meta"></p>
-                        <p class="proj-modal__detail"></p>
-                        <p class="proj-modal__role"></p>
-                        <p class="proj-modal__label"><i class="fas fa-bolt"></i> Key features</p>
-                        <ul class="proj-modal__features"></ul>
-                        <div class="proj-modal__tags"></div>
-                    </div>
+                    <div class="proj-modal__body" id="pmBody"></div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- CONTACTS -->
-        <footer id="contacts" class="contacts-section scroll-section full-screen-section">
-            <div class="projects-marquee">
-                <div class="marquee-track">
-                    <span>Contact Information</span>
-                    <span class="outline">Contact Information</span>
-                    <span>Contact Information</span>
-                    <span class="outline">Contact Information</span>
-                    <span>Contact Information</span>
-                    <span class="outline">Contact Information</span>
-                </div>
+        <!-- STRENGTHS (generated from the "strengths" list in script.js) -->
+        <section id="strengths" class="scroll-section full-screen-section">
+            <header class="sec-head"><span class="sec-num">03</span><div><h2 class="sec-title">Development Strengths</h2><p class="sec-sub">What I bring to a team.</p></div></header>
+            <div class="strength-grid" id="strengthGrid"></div>
+        </section>
+
+      
+<!-- CONTACT -->
+<footer id="contacts" class="contacts-section scroll-section full-screen-section">
+
+   <header class="sec-head"><span class="sec-num">04</span><div><h2 class="sec-title">Let's Connect</h2><p class="sec-sub">I'm currently open for new opportunities and collaborations.</p></div></header>
+
+    
+
+    <div class="social-grid">
+
+        <a href="#" class="social-card github secure-link"
+           data-tilt data-tilt-max="20" data-tilt-glare
+           data-tilt-max-glare="0.2"
+           data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z">
+            <div class="social-icon">
+                <i class="fab fa-github"></i>
             </div>
+            <span>GitHub</span>
+        </a>
 
-            <h2>Let's Connect</h2>
-            <p>I'm currently open for new opportunities and collaborations.</p>
-
-            <div class="social-grid">
-                <a href="#" class="social-card github secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z"><div class="social-icon"><i class="fab fa-github"></i></div><span>GitHub</span></a>
-                <a href="#" class="social-card discord secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw"><div class="social-icon"><i class="fab fa-discord"></i></div><span>Discord</span></a>
-                <a href="#" class="social-card facebook secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ=="><div class="social-icon"><i class="fab fa-facebook-f"></i></div><span>Facebook</span></a>
-                <a href="#" class="social-card instagram secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8="><div class="social-icon"><i class="fab fa-instagram"></i></div><span>Instagram</span></a>
-                <a href="#" class="social-card tiktok secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj"><div class="social-icon"><i class="fab fa-tiktok"></i></div><span>TikTok</span></a>
-                <a href="#" class="social-card phone secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="dGVsOis2Mzk0NTUyOTA4Mzc="><div class="social-icon"><i class="fas fa-phone-alt"></i></div><span>Contact</span></a>
+        <a href="#" class="social-card discord secure-link"
+           data-tilt data-tilt-max="20" data-tilt-glare
+           data-tilt-max-glare="0.2"
+           data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw">
+            <div class="social-icon">
+                <i class="fab fa-discord"></i>
             </div>
+            <span>Discord</span>
+        </a>
 
-            <a href="#" class="contact-btn secure-link" data-secure="bWFpbHRvOmxhcnNwb25zN0BnbWFpbC5jb20=">Send me an email</a>
-        </footer>
+        <a href="#" class="social-card facebook secure-link"
+           data-tilt data-tilt-max="20" data-tilt-glare
+           data-tilt-max-glare="0.2"
+           data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ==">
+            <div class="social-icon">
+                <i class="fab fa-facebook-f"></i>
+            </div>
+            <span>Facebook</span>
+        </a>
+
+        <a href="#" class="social-card instagram secure-link"
+           data-tilt data-tilt-max="20" data-tilt-glare
+           data-tilt-max-glare="0.2"
+           data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8=">
+            <div class="social-icon">
+                <i class="fab fa-instagram"></i>
+            </div>
+            <span>Instagram</span>
+        </a>
+
+        <a href="#" class="social-card tiktok secure-link"
+           data-tilt data-tilt-max="20" data-tilt-glare
+           data-tilt-max-glare="0.2"
+           data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj">
+            <div class="social-icon">
+                <i class="fab fa-tiktok"></i>
+            </div>
+            <span>TikTok</span>
+        </a>
+
+        <a href="#" class="social-card phone secure-link"
+           data-tilt data-tilt-max="20" data-tilt-glare
+           data-tilt-max-glare="0.2"
+           data-secure="dGVsOis2Mzk0NTUyOTA4Mzc=">
+            <div class="social-icon">
+                <i class="fas fa-phone-alt"></i>
+            </div>
+            <span>Contact</span>
+        </a>
+
+    </div>
+
+    <a href="#" class="contact-btn secure-link"
+       data-secure="bWFpbHRvOmxhcnNwb25zN0BnbWFpbC5jb20=">
+        Send me an email
+    </a>
+
+</footer>
 
     </div><!-- /.portfolio-wrapper -->
 
