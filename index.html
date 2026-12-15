@@ -7,12 +7,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- LOADER (unchanged) -->
+    <!-- LOADER -->
     <div class="loading" id="loader">
         <main class="game-loader">
             <svg viewBox="-50 -50 100 100" width="100" height="100">
@@ -64,7 +64,6 @@
                     <li><a href="#about" class="active">Home</a></li>
                     <li><a href="#stack">Stack</a></li>
                     <li><a href="#projects">Projects</a></li>
-                    <li><a href="#strengths">Strengths</a></li>
                     <li><a href="#contacts">Contact</a></li>
                 </ul>
             </nav>
@@ -106,16 +105,25 @@
                 </a>
                 <a class="stat-card glow-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.12">
                     <div><div class="stat-num" data-count="0">0</div><div class="stat-label">Credentials</div></div>
-                    <i class="fa-solid fa-graduation-cap stat-icon"></i><span class="stat-arrow">→</span>
+                    <i class="fa-regular fa-file-lines stat-icon"></i><span class="stat-arrow">→</span>
                 </a>
             </div>
         </main>
 
-        <!-- LEARNING STACK (cards are generated from the "stack" list in fx.js) -->
-        <div id="stack" class="scroll-section full-screen-section">
-            <header class="sec-head"><span class="sec-num">01</span><div><h2 class="sec-title">Learning Stack</h2><p class="sec-sub">The technologies and tools I work with.</p></div></header>
-            <div class="stack-grid" id="stackGrid"></div>
-        </div>
+        <!-- LEARNING STACK (INFINITE MARQUEE) -->
+        <section id="stack" class="scroll-section full-screen-section">
+            <header class="sec-head">
+                <span class="sec-num">01</span>
+                <div>
+                    <h2 class="sec-title">Learning Stack</h2>
+                    <p class="sec-sub">Technologies, engines, and creative tools in my workflow.</p>
+                </div>
+            </header>
+
+            <div class="stack-filters" id="stackFilters" role="tablist" aria-label="Filter learning stack"></div>
+
+            <div class="marquee-stage" id="stackMarquee"></div>
+        </section>
 
         <!-- PROJECTS (cards are generated from the "projects" list in script.js) -->
         <section id="projects" class="scroll-section full-screen-section">
@@ -130,90 +138,69 @@
             </div>
         </section>
 
-        <!-- STRENGTHS (generated from the "strengths" list in script.js) -->
-        <section id="strengths" class="scroll-section full-screen-section">
-            <header class="sec-head"><span class="sec-num">03</span><div><h2 class="sec-title">Development Strengths</h2><p class="sec-sub">What I bring to a team.</p></div></header>
-            <div class="strength-grid" id="strengthGrid"></div>
-        </section>
+        <!-- CONTACT -->
+        <footer id="contacts" class="contacts-section scroll-section full-screen-section">
 
-      
-<!-- CONTACT -->
-<footer id="contacts" class="contacts-section scroll-section full-screen-section">
+            <header class="sec-head"><span class="sec-num">03</span><div><h2 class="sec-title">Let's Connect</h2><p class="sec-sub">I'm currently open for new opportunities and collaborations.</p></div></header>
 
-   <header class="sec-head"><span class="sec-num">04</span><div><h2 class="sec-title">Let's Connect</h2><p class="sec-sub">I'm currently open for new opportunities and collaborations.</p></div></header>
+            <div class="social-grid">
 
-    
+                <a href="#" class="social-card github secure-link"
+                   data-tilt data-tilt-max="20" data-tilt-glare
+                   data-tilt-max-glare="0.2"
+                   data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z">
+                    <div class="social-icon"><i class="fab fa-github"></i></div>
+                    <span>GitHub</span>
+                </a>
 
-    <div class="social-grid">
+                <a href="#" class="social-card discord secure-link"
+                   data-tilt data-tilt-max="20" data-tilt-glare
+                   data-tilt-max-glare="0.2"
+                   data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw">
+                    <div class="social-icon"><i class="fab fa-discord"></i></div>
+                    <span>Discord</span>
+                </a>
 
-        <a href="#" class="social-card github secure-link"
-           data-tilt data-tilt-max="20" data-tilt-glare
-           data-tilt-max-glare="0.2"
-           data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z">
-            <div class="social-icon">
-                <i class="fab fa-github"></i>
+                <a href="#" class="social-card facebook secure-link"
+                   data-tilt data-tilt-max="20" data-tilt-glare
+                   data-tilt-max-glare="0.2"
+                   data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ==">
+                    <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
+                    <span>Facebook</span>
+                </a>
+
+                <a href="#" class="social-card instagram secure-link"
+                   data-tilt data-tilt-max="20" data-tilt-glare
+                   data-tilt-max-glare="0.2"
+                   data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8=">
+                    <div class="social-icon"><i class="fab fa-instagram"></i></div>
+                    <span>Instagram</span>
+                </a>
+
+                <a href="#" class="social-card tiktok secure-link"
+                   data-tilt data-tilt-max="20" data-tilt-glare
+                   data-tilt-max-glare="0.2"
+                   data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj">
+                    <div class="social-icon"><i class="fab fa-tiktok"></i></div>
+                    <span>TikTok</span>
+                </a>
+
+                <a href="#" class="social-card phone secure-link"
+                   data-tilt data-tilt-max="20" data-tilt-glare
+                   data-tilt-max-glare="0.2"
+                   data-secure="dGVsOis2Mzk0NTUyOTA4Mzc=">
+                    <div class="social-icon"><i class="fas fa-phone-alt"></i></div>
+                    <span>Contact</span>
+                </a>
+
             </div>
-            <span>GitHub</span>
-        </a>
 
-        <a href="#" class="social-card discord secure-link"
-           data-tilt data-tilt-max="20" data-tilt-glare
-           data-tilt-max-glare="0.2"
-           data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw">
-            <div class="social-icon">
-                <i class="fab fa-discord"></i>
-            </div>
-            <span>Discord</span>
-        </a>
+            <a href="#" class="contact-btn secure-link"
+               data-secure="bWFpbHRvOmxhcnNwb25zN0BnbWFpbC5jb20=">
+                Send me an email
+            </a>
 
-        <a href="#" class="social-card facebook secure-link"
-           data-tilt data-tilt-max="20" data-tilt-glare
-           data-tilt-max-glare="0.2"
-           data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ==">
-            <div class="social-icon">
-                <i class="fab fa-facebook-f"></i>
-            </div>
-            <span>Facebook</span>
-        </a>
-
-        <a href="#" class="social-card instagram secure-link"
-           data-tilt data-tilt-max="20" data-tilt-glare
-           data-tilt-max-glare="0.2"
-           data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8=">
-            <div class="social-icon">
-                <i class="fab fa-instagram"></i>
-            </div>
-            <span>Instagram</span>
-        </a>
-
-        <a href="#" class="social-card tiktok secure-link"
-           data-tilt data-tilt-max="20" data-tilt-glare
-           data-tilt-max-glare="0.2"
-           data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj">
-            <div class="social-icon">
-                <i class="fab fa-tiktok"></i>
-            </div>
-            <span>TikTok</span>
-        </a>
-
-        <a href="#" class="social-card phone secure-link"
-           data-tilt data-tilt-max="20" data-tilt-glare
-           data-tilt-max-glare="0.2"
-           data-secure="dGVsOis2Mzk0NTUyOTA4Mzc=">
-            <div class="social-icon">
-                <i class="fas fa-phone-alt"></i>
-            </div>
-            <span>Contact</span>
-        </a>
-
-    </div>
-
-    <a href="#" class="contact-btn secure-link"
-       data-secure="bWFpbHRvOmxhcnNwb25zN0BnbWFpbC5jb20=">
-        Send me an email
-    </a>
-
-</footer>
+        </footer>
 
     </div><!-- /.portfolio-wrapper -->
 
