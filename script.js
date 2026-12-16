@@ -205,7 +205,10 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.addEventListener("click", e => { if (e.target === modal) closeProject(); });
     document.addEventListener("keydown", e => {
         if (!modalOpen) return;
-        if (e.key === "Escape") closeProject();
+        if (e.key === "Escape") {
+            playFF7Sound("cancel");
+            closeProject();
+        }
         if (e.key === "Tab") {
             const f = [...modal.querySelectorAll("button, a[href]")].filter(b => b.offsetParent !== null);
             if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
@@ -363,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
         countIO.observe(n);
     });
 
-    // === 10. LEARNING STACK MARQUEE (scales infinitely as you add new skills!) ===
+    // === 10. LEARNING STACK MARQUEE ===
     const stackItems = [
         // Web & Programming
         { name: "HTML5", cat: "dev", tag: "Web", icon: "fab fa-html5" },
@@ -551,5 +554,101 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             goTo(topOf(target));
         });
+    });
+
+   // === 12. FF7 MENU SOUND EFFECTS & NAV TOGGLE ===
+    const soundToggle = document.getElementById("soundToggle");
+    let soundEnabled = localStorage.getItem("portfolio_sound") !== "false";
+    let audioCtx = null;
+
+    function updateSoundUI() {
+        if (!soundToggle) return;
+        soundToggle.classList.toggle("muted", !soundEnabled);
+        soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+        soundToggle.title = soundEnabled ? "Sound On" : "Sound Off";
+        soundToggle.innerHTML = soundEnabled
+            ? '<i class="fas fa-volume-high"></i>'
+            : '<i class="fas fa-volume-xmark"></i>';
+    }
+
+    // Classic FF7 PS1 Menu Chime Synthesizer ("cursor" two-tone blip & "cancel" low chime)
+    function playFF7Sound(type = "cursor") {
+        if (!soundEnabled) return;
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === "suspended") audioCtx.resume();
+
+            const now = audioCtx.currentTime;
+
+            const playTone = (freq, startTime, duration, peakGain) => {
+                const osc1 = audioCtx.createOscillator();
+                const osc2 = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc1.type = "triangle";
+                osc2.type = "sine";
+
+                osc1.frequency.setValueAtTime(freq, startTime);
+                osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+                gain.gain.setValueAtTime(0.001, startTime);
+                gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.004);
+                gain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+
+                const shimmerGain = audioCtx.createGain();
+                shimmerGain.gain.setValueAtTime(0.28, startTime);
+
+                osc1.connect(gain);
+                osc2.connect(shimmerGain);
+                shimmerGain.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc1.start(startTime);
+                osc2.start(startTime);
+                osc1.stop(startTime + duration);
+                osc2.stop(startTime + duration);
+            };
+
+            if (type === "cancel") {
+                // FF7 Menu Back / Close ("Bwoop" downward two-note)
+                playTone(659.25, now, 0.055, 0.11);        // E5
+                playTone(440.00, now + 0.038, 0.09, 0.10); // A4
+            } else {
+                // FF7 Menu Cursor Select ("Ti-ling!" upward C6 -> G6 fifth interval)
+                playTone(1046.50, now, 0.045, 0.11);        // C6
+                playTone(1567.98, now + 0.032, 0.095, 0.12); // G6
+            }
+        } catch (err) {
+            // Safely ignore if browser blocks audio before first gesture
+        }
+    }
+
+    updateSoundUI();
+
+    if (soundToggle) {
+        soundToggle.addEventListener("pointerdown", (e) => e.stopPropagation());
+        soundToggle.addEventListener("click", (e) => {
+            e.stopPropagation();
+            soundEnabled = !soundEnabled;
+            localStorage.setItem("portfolio_sound", soundEnabled);
+            updateSoundUI();
+            if (soundEnabled) playFF7Sound("cursor");
+        });
+    }
+
+    // Play FF7 sound on ANY left-click anywhere on the screen
+    document.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return; // Left-click / tap only
+        if (loader && loader.style.display !== "none") return; // Skip during loading screen
+        if (e.target.closest("#soundToggle")) return; // Handled by toggle button
+
+        // Play cancel chime when closing a modal, otherwise play cursor select chime anywhere
+        if (e.target.closest(".proj-modal__close") || e.target === modal) {
+            playFF7Sound("cancel");
+        } else {
+            playFF7Sound("cursor");
+        }
     });
 });
