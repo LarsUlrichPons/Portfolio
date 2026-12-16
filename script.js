@@ -64,8 +64,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const GITHUB = "https://github.com/LarsUlrichPons";
     const projects = [
         {
+            title: "KROOKED Clothing", kind: "Web Application · E-commerce (2023–2024)", logo: "Assets/projects-logo/krooked_logo.png",
+            repo: "https://github.com/LarsUlrichPons/Krooked-Clothing-Website",
+            screens: [],
+            brief: "Full-stack clothing brand storefront and back-office admin dashboard built with plain PHP, MySQL, and vanilla JS.",
+            detail: "Originally built as a 1st-year college Web Application project (2023–2024) and rebuilt from scratch as a full-stack portfolio piece. Features real customer accounts, saved delivery addresses, order tracking, a manual GCash/COD payment workflow with server-side validation, and a dedicated admin back office.",
+            role: "Full-Stack Developer, Database Designer & UI/UX Designer",
+            facts: [["Platform", "Web Application"], ["Year", "2023–2024"], ["Built with", "PHP · MySQL"]],
+            features: [
+                "Storefront with category filtering, live search, hover photo swaps, color swatches, and per-size stock checks",
+                "Customer accounts with 6-digit e-mail verification, password reset, profile photos, saved addresses, and order status tracking",
+                "4-step checkout supporting Cash on Delivery and GCash (QR code, reference number, and private receipt upload)",
+                "Server-side transaction locking and price/stock validation with CSRF protection and prepared SQL statements",
+                "Separate Admin back office with 7-day sales charts, low-stock restock alerts, payment receipt review, and customer account controls"
+            ],
+            tech: ["PHP", "MySQL", "HTML", "CSS", "JavaScript"]
+        },
+        {
             title: "Cliftunes", kind: "Web & Mobile · E-commerce", logo: "Assets/projects-logo/cliftunes_logo.png",
-            repo: "",
+            repo: "https://github.com/LarsUlrichPons/CliftonGuitars",
             screens: [],
             brief: "Web and mobile e-commerce app for Clifton Guitars with customer and admin modules.",
             detail: "A cross-platform (web and mobile) e-commerce app for Clifton Guitars, a local guitar manufacturer and retailer. It modernizes digital sales, order fulfillment, customer support, and inventory analytics through separate Customer and Admin modules.",
@@ -114,7 +131,8 @@ document.addEventListener("DOMContentLoaded", () => {
         "Tailwind CSS": "fas fa-wind",
         "C#": "fas fa-hashtag",
         "Steamworks": "fab fa-steam",
-        "Expo": "fas fa-mobile-screen", "Node.js": "fab fa-node-js", "Vercel": "fas fa-cloud", "TypeScript": "fas fa-code"
+        "Expo": "fas fa-mobile-screen", "Node.js": "fab fa-node-js", "Vercel": "fas fa-cloud", "TypeScript": "fas fa-code",
+        "PHP": "fab fa-php", "MySQL": "fas fa-database", "HTML": "fab fa-html5", "CSS": "fab fa-css3-alt", "JavaScript": "fab fa-js"
     };
     const tag = t => `<span class="proj-tag"><i class="${tagIcons[t] || "fas fa-code"}"></i>${t}</span>`;
 
@@ -346,13 +364,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // === 10. LEARNING STACK MARQUEE (scales infinitely as you add new skills!) ===
-    // Add as many items as you want here: { name, cat, tag, icon }
     const stackItems = [
         // Web & Programming
         { name: "HTML5", cat: "dev", tag: "Web", icon: "fab fa-html5" },
         { name: "CSS3", cat: "dev", tag: "Web", icon: "fab fa-css3-alt" },
         { name: "JavaScript", cat: "dev", tag: "Language", icon: "fab fa-js" },
         { name: "TypeScript", cat: "dev", tag: "Language", icon: "fas fa-code" },
+        { name: "PHP", cat: "dev", tag: "Backend", icon: "fab fa-php" },
+        { name: "MySQL", cat: "dev", tag: "Database", icon: "fas fa-database" },
         { name: "React Native", cat: "dev", tag: "Mobile & Web", icon: "fab fa-react" },
         { name: "Tailwind CSS", cat: "dev", tag: "Styling", icon: "fas fa-wind" },
         { name: "Expo", cat: "dev", tag: "Mobile", icon: "fas fa-mobile-screen" },
@@ -379,6 +398,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const si = (n, hex = "") => `https://cdn.simpleicons.org/${n}${hex ? "/" + hex : ""}`;
     const logos = {
         "C#": di("csharp"), "TypeScript": di("typescript"), "JavaScript": di("javascript"),
+        "PHP": di("php"), "MySQL": di("mysql"),
         "Unity": si("unity", "ffffff"), "Steamworks": si("steam", "ffffff"),
         "HTML5": di("html5"), "CSS3": di("css3"), "React Native": di("react"), "Tailwind CSS": di("tailwindcss"),
         "Expo": si("expo", "ffffff"), "Supabase": di("supabase"), "Node.js": di("nodejs"),
@@ -417,18 +437,16 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderMarquee(filter = "all") {
         const items = filter === "all" ? stackItems : stackItems.filter(i => i.cat === filter);
 
-        // Ensure enough items to smoothly fill ultra-wide screens before duplicating
         let base = [...items];
         while (base.length < 8) base = base.concat(items);
 
-        // Split into 2 balanced rows moving in opposite directions
         const mid = Math.ceil(base.length / 2);
         const row1 = base.slice(0, mid);
         const row2 = base.slice(mid).length ? base.slice(mid) : [...row1].reverse();
 
         const makeRow = (list, reverse = false) => {
             const trackHTML = list.map(buildPill).join("");
-            const dur = Math.max(22, list.length * 3.8); // scales speed automatically as you add more skills
+            const dur = Math.max(22, list.length * 3.8);
             return `
                 <div class="mq-row${reverse ? " reverse" : ""}" style="--dur:${dur}s">
                     <div class="mq-track">${trackHTML}</div>
