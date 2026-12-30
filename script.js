@@ -74,6 +74,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const GITHUB = "https://github.com/LarsUlrichPons";
     const projects = [
         {
+            title: "KAZUHA Fanpage", kind: "Web · Editorial Tribute", logo: "Assets/projects-logo/kazuha.png",
+            repo: "https://github.com/LarsUlrichPons/kazuha-fanpage",
+            brief: "A minimalist, magazine-style editorial fanpage for Nakamura Kazuha (LE SSERAFIM), built with React, TypeScript, Vite, and Tailwind CSS.",
+            detail: "A responsive single-page editorial tribute site dedicated to Nakamura Kazuha of LE SSERAFIM. Designed to feel like a modern print magazine with a full-viewport hero cutout, custom monogram splash screen, scroll-reveal animations, and clickable Spotify discography links.",
+            role: "Design, Frontend & UI/UX",
+            year: "2026",
+            facts: [["Platform", "Web Application"], ["Style", "Editorial / Magazine"], ["Built with", "React · Vite"]],
+            features: [
+                "Full-viewport editorial hero with layered serif typography and ambient radial gradients",
+                "Custom ZUHA monogram SVG logo, favicon, and animated click-to-skip intro screen",
+                "Alternating career timeline, 4:5 gallery grid, and curated milestone updates",
+                "Interactive album discography cards linking directly to Spotify"
+            ],
+            tech: ["React", "TypeScript", "Vite", "Tailwind CSS"]
+        },
+        {
             title: "KROOKED Clothing", kind: "Web · E-commerce (PBL)", logo: "Assets/projects-logo/krooked_logo.png",
             repo: "https://github.com/LarsUlrichPons/Krooked-Clothing-Website",
             brief: "PBL project for Web Application — a full-stack clothing storefront and admin dashboard built with plain PHP, MySQL, and vanilla JS.",
@@ -135,10 +151,11 @@ document.addEventListener("DOMContentLoaded", () => {
     ];
 
     const tagIcons = {
-        "React Native": "fab fa-react", "Unity": "fab fa-unity", "Supabase": "fas fa-database",
-        "C#": "fas fa-hashtag", "Steamworks": "fab fa-steam", "Expo": "fas fa-mobile-screen",
-        "TypeScript": "fas fa-code", "PHP": "fab fa-php", "MySQL": "fas fa-database",
-        "HTML": "fab fa-html5", "CSS": "fab fa-css3-alt", "JavaScript": "fab fa-js"
+        "React": "fab fa-react", "React Native": "fab fa-react", "Unity": "fab fa-unity",
+        "Supabase": "fas fa-database", "C#": "fas fa-hashtag", "Steamworks": "fab fa-steam",
+        "Expo": "fas fa-mobile-screen", "TypeScript": "fas fa-code", "PHP": "fab fa-php",
+        "MySQL": "fas fa-database", "HTML": "fab fa-html5", "CSS": "fab fa-css3-alt",
+        "JavaScript": "fab fa-js", "Tailwind CSS": "fas fa-wind", "Vite": "fas fa-bolt"
     };
     const tag = t => `<span class="proj-tag"><i class="${tagIcons[t] || "fas fa-code"}"></i>${t}</span>`;
 
