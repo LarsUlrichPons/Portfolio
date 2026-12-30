@@ -58,20 +58,29 @@
 
     <div class="portfolio-wrapper" id="portfolio">
 
-        <header class="navbar">
+        <!-- NAVBAR -->
+        <header class="navbar" id="navbar">
             <nav>
-                <ul class="nav-links">
-                    <li><a href="#about" class="active">Home</a></li>
-                    <li><a href="#stack">Stack</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contacts">Contact</a></li>
-                    <li class="nav-divider" aria-hidden="true"></li>
-                    <li>
-                        <button type="button" id="soundToggle" class="sound-btn" aria-label="Toggle UI sound effects" aria-pressed="true" title="Sound On">
-                            <i class="fas fa-volume-high"></i>
-                        </button>
-                    </li>
-                </ul>
+                <a href="#about" class="nav-brand">
+                    <i class="fa-solid fa-code"></i>
+                    <span>LARS ULRICH</span>
+                </a>
+
+                <div class="nav-right">
+                    <ul class="nav-links">
+                        <li><a href="#about" class="active">Home</a></li>
+                        <li><a href="#stack">Stack</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#contacts">Contact</a></li>
+                        <li class="nav-divider" aria-hidden="true"></li>
+                        <li>
+                            <button type="button" id="soundToggle" class="sound-btn" aria-label="Toggle UI sound effects" aria-pressed="true" title="Sound On">
+                                <i class="fas fa-volume-high"></i>
+                            </button>
+                        </li>
+                    </ul>
+                    <a href="#contacts" class="nav-cta">Hire Me <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
             </nav>
         </header>
 
@@ -79,13 +88,31 @@
         <main id="about" class="hero-section scroll-section">
             <div class="hero-main">
                 <div class="hero-text">
-                    <p class="greeting">Hello, I'm</p>
-                    <h1 class="name">Lars Ulrich J. Pons</h1>
-                    <p class="role" aria-label="Undergrad Student"><span id="roleText">Undergrad Student</span></p>
-                    <p class="bio">
-                       I design and build responsive web and mobile interfaces as a Front-End Developer and UI/UX Designer, bringing a video editor’s eye for pacing, flow, and visual storytelling into every project.
+                    <div class="status-pill reveal"><span class="status-dot"></span> AVAILABLE FOR WORK</div>
+                    <p class="greeting reveal">Hello, I'm</p>
+                    <h1 class="name reveal">Lars Ulrich J. Pons</h1>
+                    <p class="role reveal" aria-label="Undergrad Student"><span id="roleText">Undergrad Student</span></p>
+                    <p class="bio reveal">
+                        I design and build responsive web and mobile interfaces as a Front-End Developer and UI/UX Designer, bringing a video editor’s eye for pacing, flow, and visual storytelling into every project.
                     </p>
-                    <div class="hero-social">
+
+                    <!-- Inline Metrics Strip (auto-calculated from script.js) -->
+                    <div class="hero-metrics reveal">
+                        <span><i class="fa-regular fa-folder"></i> <strong id="metricProjects">4</strong> Projects</span>
+                        <span class="dot">•</span>
+                        <span><i class="fa-solid fa-code"></i> <strong>2+</strong> Years Building</span>
+                        <span class="dot">•</span>
+                        <span><i class="fa-solid fa-layer-group"></i> <strong id="metricTools">22</strong> Tech Tools</span>
+                        <span class="dot">•</span>
+                        <span><i class="fa-regular fa-circle-check"></i> Open to Work</span>
+                    </div>
+
+                    <div class="hero-actions reveal">
+                        <a href="#projects" class="btn btn-primary">View Projects <i class="fa-solid fa-arrow-right"></i></a>
+                        <a href="#contacts" class="btn btn-ghost">Let's Connect</a>
+                    </div>
+
+                    <div class="hero-social reveal">
                         <a href="#" class="secure-link" style="--k:0" aria-label="GitHub" data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z"><i class="fab fa-github"></i></a>
                         <a href="#" class="secure-link" style="--k:1" aria-label="Facebook" data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ=="><i class="fab fa-facebook-f"></i></a>
                         <a href="#" class="secure-link" style="--k:2" aria-label="Instagram" data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8="><i class="fab fa-instagram"></i></a>
@@ -94,31 +121,15 @@
                     </div>
                 </div>
 
-                <div class="profile-card" data-tilt data-tilt-max="6">
+                <div class="profile-card reveal" data-tilt data-tilt-max="6">
                     <img src="./Assets/lars_2.jpg" alt="Lars Ulrich J. Pons">
                 </div>
             </div>
-
-            <!-- Set data-count to your real numbers. "auto" counts the projects in script.js -->
-            <div class="stats">
-                <a href="#projects" class="stat-card glow-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.12">
-                    <div><div class="stat-num" data-count="auto">0</div><div class="stat-label">Projects</div></div>
-                    <i class="fa-regular fa-folder stat-icon"></i><span class="stat-arrow">→</span>
-                </a>
-                <a class="stat-card glow-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.12">
-                    <div><div class="stat-num" data-count="0">0</div><div class="stat-label">Experience</div></div>
-                    <i class="fa-regular fa-address-card stat-icon"></i><span class="stat-arrow">→</span>
-                </a>
-                <a class="stat-card glow-card" data-tilt data-tilt-max="8" data-tilt-glare data-tilt-max-glare="0.12">
-                    <div><div class="stat-num" data-count="0">0</div><div class="stat-label">Credentials</div></div>
-                    <i class="fa-regular fa-file-lines stat-icon"></i><span class="stat-arrow">→</span>
-                </a>
-            </div>
         </main>
 
-        <!-- LEARNING STACK (INFINITE MARQUEE) -->
-        <section id="stack" class="scroll-section full-screen-section">
-            <header class="sec-head">
+        <!-- LEARNING STACK -->
+        <section id="stack" class="scroll-section page-section">
+            <header class="sec-head reveal">
                 <span class="sec-num">01</span>
                 <div>
                     <h2 class="sec-title">Learning Stack</h2>
@@ -126,15 +137,33 @@
                 </div>
             </header>
 
-            <div class="stack-filters" id="stackFilters" role="tablist" aria-label="Filter learning stack"></div>
-
-            <div class="marquee-stage" id="stackMarquee"></div>
+            <div class="stack-filters reveal" id="stackFilters" role="tablist" aria-label="Filter learning stack"></div>
+            <div class="marquee-stage reveal" id="stackMarquee"></div>
         </section>
 
-        <!-- PROJECTS (cards are generated from the "projects" list in script.js) -->
-        <section id="projects" class="scroll-section full-screen-section">
-            <header class="sec-head"><span class="sec-num">02</span><div><h2 class="sec-title">Software &amp; Game Development</h2><p class="sec-sub">Selected work. Click a project for the full details and repository.</p></div></header>
-            <div class="proj-list" id="projList"></div>
+        <!-- FEATURED PROJECTS (SHOWCASE CAROUSEL) -->
+        <section id="projects" class="scroll-section page-section">
+            <header class="sec-head reveal">
+                <span class="sec-num">02</span>
+                <div>
+                    <h2 class="sec-title">Featured Projects</h2>
+                    <p class="sec-sub">Selected web, mobile, and game development work.</p>
+                </div>
+            </header>
+
+            <div class="showcase-wrap reveal" id="projShowcase">
+                <button type="button" class="sc-arrow sc-prev" id="projPrev" aria-label="Previous project">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+
+                <div class="sc-card" id="projStage"></div>
+
+                <button type="button" class="sc-arrow sc-next" id="projNext" aria-label="Next project">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <div class="sc-thumbs" id="projThumbs" role="tablist" aria-label="Select project"></div>
+            </div>
 
             <div class="proj-modal" id="projModal" aria-hidden="true">
                 <div class="proj-modal__box" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
@@ -144,71 +173,74 @@
             </div>
         </section>
 
+        <!-- VIDEO EDITING (SHOWCASE CAROUSEL) -->
+        <section id="videos" class="scroll-section page-section">
+            <header class="sec-head reveal">
+                <span class="sec-num">03</span>
+                <div>
+                    <h2 class="sec-title">Video Editing</h2>
+                    <p class="sec-sub">Short-form edits played directly on the page.</p>
+                </div>
+            </header>
+
+            <div class="showcase-wrap reveal" id="vidShowcase">
+                <button type="button" class="sc-arrow sc-prev" id="vidPrev" aria-label="Previous video">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+
+                <div class="sc-card" id="vidStage"></div>
+
+                <button type="button" class="sc-arrow sc-next" id="vidNext" aria-label="Next video">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <div class="sc-thumbs" id="vidThumbs" role="tablist" aria-label="Select video"></div>
+            </div>
+        </section>
+
         <!-- CONTACT -->
-        <footer id="contacts" class="contacts-section scroll-section full-screen-section">
+        <footer id="contacts" class="contacts-section scroll-section page-section">
+            <header class="sec-head reveal">
+                <span class="sec-num">04</span>
+                <div>
+                    <h2 class="sec-title">Let's Connect</h2>
+                    <p class="sec-sub">I'm currently open for new opportunities and collaborations.</p>
+                </div>
+            </header>
 
-            <header class="sec-head"><span class="sec-num">03</span><div><h2 class="sec-title">Let's Connect</h2><p class="sec-sub">I'm currently open for new opportunities and collaborations.</p></div></header>
-
-            <div class="social-grid">
-
-                <a href="#" class="social-card github secure-link"
-                   data-tilt data-tilt-max="20" data-tilt-glare
-                   data-tilt-max-glare="0.2"
-                   data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z">
+            <div class="social-grid reveal">
+                <a href="#" class="social-card github secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly9naXRodWIuY29tL0xhcnNVbHJpY2hQb25z">
                     <div class="social-icon"><i class="fab fa-github"></i></div>
                     <span>GitHub</span>
                 </a>
-
-                <a href="#" class="social-card discord secure-link"
-                   data-tilt data-tilt-max="20" data-tilt-glare
-                   data-tilt-max-glare="0.2"
-                   data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw">
+                <a href="#" class="social-card discord secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly9kaXNjb3JkYXBwLmNvbS91c2Vycy8xMTU0MDc0Nzk1NTYzMDI4NTMw">
                     <div class="social-icon"><i class="fab fa-discord"></i></div>
                     <span>Discord</span>
                 </a>
-
-                <a href="#" class="social-card facebook secure-link"
-                   data-tilt data-tilt-max="20" data-tilt-glare
-                   data-tilt-max-glare="0.2"
-                   data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ==">
+                <a href="#" class="social-card facebook secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93ZWIuZmFjZWJvb2suY29tL2xhcnN1bHJpY2hwb25zOQ==">
                     <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
                     <span>Facebook</span>
                 </a>
-
-                <a href="#" class="social-card instagram secure-link"
-                   data-tilt data-tilt-max="20" data-tilt-glare
-                   data-tilt-max-glare="0.2"
-                   data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8=">
+                <a href="#" class="social-card instagram secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS91bHJ4aC8=">
                     <div class="social-icon"><i class="fab fa-instagram"></i></div>
                     <span>Instagram</span>
                 </a>
-
-                <a href="#" class="social-card tiktok secure-link"
-                   data-tilt data-tilt-max="20" data-tilt-glare
-                   data-tilt-max-glare="0.2"
-                   data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj">
+                <a href="#" class="social-card tiktok secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AdWxyeGg/aXNfZnJvbV93ZWJhcHA9MSZzZW5kZXJfZGV2aWNlPXBj">
                     <div class="social-icon"><i class="fab fa-tiktok"></i></div>
                     <span>TikTok</span>
                 </a>
-
-                <a href="#" class="social-card phone secure-link"
-                   data-tilt data-tilt-max="20" data-tilt-glare
-                   data-tilt-max-glare="0.2"
-                   data-secure="dGVsOis2Mzk0NTUyOTA4Mzc=">
+                <a href="#" class="social-card phone secure-link" data-tilt data-tilt-max="20" data-tilt-glare data-tilt-max-glare="0.2" data-secure="dGVsOis2Mzk0NTUyOTA4Mzc=">
                     <div class="social-icon"><i class="fas fa-phone-alt"></i></div>
                     <span>Contact</span>
                 </a>
-
             </div>
 
-            <a href="#" class="contact-btn secure-link"
-               data-secure="bWFpbHRvOmxhcnNwb25zN0BnbWFpbC5jb20=">
+            <a href="#" class="contact-btn secure-link reveal" data-secure="bWFpbHRvOmxhcnNwb25zN0BnbWFpbC5jb20=">
                 Send me an email
             </a>
-
         </footer>
 
-    </div><!-- /.portfolio-wrapper -->
+    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
     <script src="script.js"></script>
